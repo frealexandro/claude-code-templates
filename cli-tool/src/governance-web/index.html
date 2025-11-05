@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Command Center</title>
+  <link rel="stylesheet" href="/governance/static/styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="header-content">
+        <h1>🎮 Claude Command Center</h1>
+        <div class="header-actions">
+          <span class="status-indicator" id="connection-status">
+            <span class="dot online"></span>
+            Online
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+      <a href="/" class="nav-item active">
+        <span class="icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="/governance" class="nav-item">
+        <span class="icon">🎮</span>
+        <span>Governance</span>
+      </a>
+      <a href="http://localhost:3333" class="nav-item" target="_blank">
+        <span class="icon">📊</span>
+        <span>Analytics</span>
+      </a>
+      <a href="http://localhost:9876" class="nav-item" target="_blank">
+        <span class="icon">💬</span>
+        <span>Mobile Chats</span>
+      </a>
+      <a href="http://localhost:3336" class="nav-item" target="_blank">
+        <span class="icon">🔌</span>
+        <span>Plugins</span>
+      </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      <!-- Welcome Section -->
+      <section class="welcome-section">
+        <h2>Welcome to Claude Command Center</h2>
+        <p>Unified dashboard for monitoring and orchestrating multiple Claude Code agents across projects.</p>
+      </section>
+
+      <!-- Quick Stats -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-content">
+            <h3 id="total-orchestrations">0</h3>
+            <p>Active Orchestrations</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📋</div>
+          <div class="stat-content">
+            <h3 id="total-tasks">0</h3>
+            <p>Total Tasks</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-content">
+            <h3 id="active-agents">0</h3>
+            <p>Active Agents</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-content">
+            <h3 id="completed-tasks">0</h3>
+            <p>Completed Tasks</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Overview -->
+      <section class="services-section">
+        <h2>Available Services</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-header">
+              <h3>🎮 Governance Dashboard</h3>
+              <span class="badge badge-success">Active</span>
+            </div>
+            <p>Multi-agent orchestration and task management</p>
+            <div class="service-actions">
+              <a href="/governance" class="btn btn-primary">Open Dashboard</a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-header">
+              <h3>📊 Analytics Dashboard</h3>
+              <span class="badge badge-info">Port 3333</span>
+            </div>
+            <p>Monitor Claude Code conversations and performance</p>
+            <div class="service-actions">
+              <button class="btn btn-secondary" onclick="checkService(3333, 'Analytics')">Check Status</button>
+              <a href="http://localhost:3333" target="_blank" class="btn btn-outline">Open</a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-header">
+              <h3>💬 Mobile Chats</h3>
+              <span class="badge badge-info">Port 9876</span>
+            </div>
+            <p>AI-first mobile interface for conversations</p>
+            <div class="service-actions">
+              <button class="btn btn-secondary" onclick="checkService(9876, 'Chats')">Check Status</button>
+              <a href="http://localhost:9876" target="_blank" class="btn btn-outline">Open</a>
+            </div>
+          </div>
+
+          <div class="service-card">
+            <div class="service-header">
+              <h3>🔌 Plugin Dashboard</h3>
+              <span class="badge badge-info">Port 3336</span>
+            </div>
+            <p>Manage plugins and marketplaces</p>
+            <div class="service-actions">
+              <button class="btn btn-secondary" onclick="checkService(3336, 'Plugins')">Check Status</button>
+              <a href="http://localhost:3336" target="_blank" class="btn btn-outline">Open</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Activity -->
+      <section class="activity-section">
+        <h2>Recent Activity</h2>
+        <div id="recent-activity" class="activity-list">
+          <p class="empty-state">Loading activity...</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      <p>Claude Command Center v1.0.0 | Port: <span id="current-port">3000</span></p>
+    </footer>
+  </div>
+
+  <script src="/governance/static/main.js"></script>
+</body>
+</html>

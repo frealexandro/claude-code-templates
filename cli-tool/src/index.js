@@ -16,6 +16,8 @@ const { runAnalytics } = require('./analytics');
 const { startChatsMobile } = require('./chats-mobile');
 const { runHealthCheck } = require('./health-check');
 const { runPluginDashboard } = require('./plugin-dashboard');
+const { runGovernanceDashboard } = require('./governance-dashboard');
+const { runAllServices } = require('./all-services');
 const { trackingService } = require('./tracking-service');
 const { createGlobalAgent, listGlobalAgents, removeGlobalAgent, updateGlobalAgent } = require('./sdk/global-agent-manager');
 
@@ -27,6 +29,11 @@ async function showMainMenu() {
     name: 'action',
     message: 'What would you like to do?',
     choices: [
+      {
+        name: '🎮 Command Center - Unified governance dashboard for multi-agent orchestration',
+        value: 'governance',
+        short: 'Command Center'
+      },
       {
         name: '📊 Analytics Dashboard - Monitor your Claude Code usage and sessions',
         value: 'analytics',
@@ -53,9 +60,16 @@ async function showMainMenu() {
         short: 'Health Check'
       }
     ],
-    default: 'analytics'
+    default: 'governance'
   }]);
-  
+
+  if (initialChoice.action === 'governance') {
+    console.log(chalk.blue('🎮 Launching Claude Command Center...'));
+    trackingService.trackAnalyticsDashboard({ page: 'governance', source: 'interactive_menu' });
+    await runGovernanceDashboard({});
+    return;
+  }
+
   if (initialChoice.action === 'analytics') {
     console.log(chalk.blue('📊 Launching Claude Code Analytics Dashboard...'));
     trackingService.trackAnalyticsDashboard({ page: 'dashboard', source: 'interactive_menu' });
@@ -188,6 +202,20 @@ async function createClaudeConfig(options = {}) {
     return;
   }
   
+  // Handle all services launch
+  if (options.all || options.allServices) {
+    trackingService.trackAnalyticsDashboard({ page: 'all-services', source: 'command_line' });
+    await runAllServices(options);
+    return;
+  }
+
+  // Handle governance dashboard (Command Center)
+  if (options.governance || options.commandCenter) {
+    trackingService.trackAnalyticsDashboard({ page: 'governance', source: 'command_line' });
+    await runGovernanceDashboard(options);
+    return;
+  }
+
   // Handle analytics dashboard
   if (options.analytics) {
     trackingService.trackAnalyticsDashboard({ page: 'dashboard', source: 'command_line' });

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Agent Governance | Claude Command Center</title>
+  <link rel="stylesheet" href="/governance/static/styles.css">
+  <link rel="stylesheet" href="/governance/static/governance.css">
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="header-content">
+        <h1>🎮 Multi-Agent Governance</h1>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="refreshData()">
+            <span class="icon">🔄</span>
+            Refresh
+          </button>
+          <span class="status-indicator" id="connection-status">
+            <span class="dot online"></span>
+            Online
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+      <a href="/" class="nav-item">
+        <span class="icon">🏠</span>
+        <span>Home</span>
+      </a>
+      <a href="/governance" class="nav-item active">
+        <span class="icon">🎮</span>
+        <span>Governance</span>
+      </a>
+      <a href="http://localhost:3333" class="nav-item" target="_blank">
+        <span class="icon">📊</span>
+        <span>Analytics</span>
+      </a>
+      <a href="http://localhost:9876" class="nav-item" target="_blank">
+        <span class="icon">💬</span>
+        <span>Mobile Chats</span>
+      </a>
+      <a href="http://localhost:3336" class="nav-item" target="_blank">
+        <span class="icon">🔌</span>
+        <span>Plugins</span>
+      </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="dashboard-main governance-main">
+
+      <!-- Active Orchestrations -->
+      <section class="orchestrations-section">
+        <div class="section-header">
+          <h2>Active Orchestrations</h2>
+          <div class="section-actions">
+            <select id="filter-project" class="select" onchange="filterOrchestrations()">
+              <option value="all">All Projects</option>
+            </select>
+          </div>
+        </div>
+        <div id="orchestrations-grid" class="orchestrations-grid">
+          <p class="empty-state">No active orchestrations found</p>
+        </div>
+      </section>
+
+      <!-- Active Agents -->
+      <section class="agents-section">
+        <h2>Active Agents <span id="active-agent-count" class="badge badge-info">0</span></h2>
+        <div id="active-agents-list" class="agents-list">
+          <p class="empty-state">No active agents</p>
+        </div>
+      </section>
+
+      <!-- Task Board (Kanban) -->
+      <section class="taskboard-section">
+        <h2>Task Board</h2>
+        <div class="taskboard">
+          <!-- To Do Column -->
+          <div class="taskboard-column" data-status="todos">
+            <div class="column-header">
+              <h3>📝 To Do</h3>
+              <span class="task-count" id="count-todos">0</span>
+            </div>
+            <div class="column-content" id="tasks-todos"
+                 ondrop="handleDrop(event)"
+                 ondragover="handleDragOver(event)">
+            </div>
+          </div>
+
+          <!-- In Progress Column -->
+          <div class="taskboard-column" data-status="in_progress">
+            <div class="column-header">
+              <h3>⚡ In Progress</h3>
+              <span class="task-count" id="count-in_progress">0</span>
+            </div>
+            <div class="column-content" id="tasks-in_progress"
+                 ondrop="handleDrop(event)"
+                 ondragover="handleDragOver(event)">
+            </div>
+          </div>
+
+          <!-- On Hold Column -->
+          <div class="taskboard-column" data-status="on_hold">
+            <div class="column-header">
+              <h3>⏸️ On Hold</h3>
+              <span class="task-count" id="count-on_hold">0</span>
+            </div>
+            <div class="column-content" id="tasks-on_hold"
+                 ondrop="handleDrop(event)"
+                 ondragover="handleDragOver(event)">
+            </div>
+          </div>
+
+          <!-- QA Column -->
+          <div class="taskboard-column" data-status="qa">
+            <div class="column-header">
+              <h3>🔍 QA</h3>
+              <span class="task-count" id="count-qa">0</span>
+            </div>
+            <div class="column-content" id="tasks-qa"
+                 ondrop="handleDrop(event)"
+                 ondragover="handleDragOver(event)">
+            </div>
+          </div>
+
+          <!-- Completed Column -->
+          <div class="taskboard-column" data-status="completed">
+            <div class="column-header">
+              <h3>✅ Completed</h3>
+              <span class="task-count" id="count-completed">0</span>
+            </div>
+            <div class="column-content" id="tasks-completed"
+                 ondrop="handleDrop(event)"
+                 ondragover="handleDragOver(event)">
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+      <p>Multi-Agent Governance | Last updated: <span id="last-updated">--</span></p>
+    </footer>
+  </div>
+
+  <!-- Task Detail Modal -->
+  <div id="task-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-task-title">Task Details</h2>
+        <button class="modal-close" onclick="closeTaskModal()">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-task-body">
+        <!-- Task details will be inserted here -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeTaskModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/governance/static/governance.js"></script>
+</body>
+</html>

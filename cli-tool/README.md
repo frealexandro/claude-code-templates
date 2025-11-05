@@ -15,6 +15,12 @@
 # Interactive setup (recommended)
 npx claude-code-templates@latest
 
+# 🌟 NEW: Launch ALL dashboards (Command Center + Analytics + Chats + Plugins)
+npx claude-code-templates@latest --all
+
+# Multi-agent governance dashboard
+npx claude-code-templates@latest --governance
+
 # Real-time analytics dashboard
 npx claude-code-templates@latest --analytics
 
@@ -24,6 +30,7 @@ npx claude-code-templates@latest --health-check
 
 ## ✨ Core Features
 
+- **🎮 Multi-Agent Governance** - Centralized dashboard for orchestrating multiple Claude Code agents across projects
 - **📋 Smart Project Setup** - Auto-detect and configure any project with framework-specific commands
 - **📊 Real-time Analytics** - Monitor Claude Code sessions with live state detection and performance metrics
 - **🔍 Health Check** - Comprehensive system validation with actionable recommendations
