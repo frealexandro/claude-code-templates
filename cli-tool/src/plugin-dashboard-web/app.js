@@ -32,6 +32,12 @@ class PluginDashboard {
       sidebarToggle.addEventListener('click', () => this.toggleSidebar());
     }
 
+    // Floating expand button (when sidebar is collapsed)
+    const sidebarExpandFloat = document.getElementById('sidebarExpandFloat');
+    if (sidebarExpandFloat) {
+      sidebarExpandFloat.addEventListener('click', () => this.toggleSidebar());
+    }
+
     // Refresh button
     const refreshBtn = document.getElementById('refreshBtn');
     if (refreshBtn) {
@@ -753,7 +759,27 @@ class PluginDashboard {
   toggleSidebar() {
     this.state.sidebarCollapsed = !this.state.sidebarCollapsed;
     const sidebar = document.getElementById('sidebar');
+    const expandButton = document.getElementById('sidebarExpandFloat');
+
     sidebar.classList.toggle('collapsed', this.state.sidebarCollapsed);
+
+    // Show/hide floating expand button with transition
+    if (expandButton) {
+      if (this.state.sidebarCollapsed) {
+        // Show button with delay for smooth transition
+        expandButton.style.display = 'flex';
+        setTimeout(() => {
+          expandButton.classList.add('visible');
+        }, 300); // Wait for sidebar to hide
+      } else {
+        // Hide button immediately
+        expandButton.classList.remove('visible');
+        setTimeout(() => {
+          expandButton.style.display = 'none';
+        }, 150); // Wait for fade out
+      }
+    }
+
     localStorage.setItem('sidebarCollapsed', this.state.sidebarCollapsed);
   }
 
@@ -763,10 +789,20 @@ class PluginDashboard {
       this.setViewMode(savedViewMode);
     }
 
-    const savedSidebarState = localStorage.getItem('sidebarCollapsed');
-    if (savedSidebarState === 'true') {
-      this.toggleSidebar();
+    // Always start with sidebar expanded for better UX
+    const sidebar = document.getElementById('sidebar');
+    const expandButton = document.getElementById('sidebarExpandFloat');
+
+    sidebar.classList.remove('collapsed');
+    this.state.sidebarCollapsed = false;
+
+    // Ensure button is hidden on startup
+    if (expandButton) {
+      expandButton.style.display = 'none';
+      expandButton.classList.remove('visible');
     }
+
+    localStorage.setItem('sidebarCollapsed', 'false');
   }
 
   clearAllFilters() {
