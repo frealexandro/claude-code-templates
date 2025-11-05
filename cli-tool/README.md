@@ -16,7 +16,7 @@
 npx claude-code-templates@latest
 
 # 🌟 NEW: Launch ALL dashboards (Command Center + Analytics + Chats + Plugins)
-npx claude-code-templates@latest --all
+npx claude-code-templates@latest --all-services
 
 # Multi-agent governance dashboard
 npx claude-code-templates@latest --governance
@@ -26,6 +26,25 @@ npx claude-code-templates@latest --analytics
 
 # System health check
 npx claude-code-templates@latest --health-check
+```
+
+### 👨‍💻 For Contributors (Local Development)
+
+```bash
+# Clone and setup
+git clone https://github.com/davila7/claude-code-templates.git
+cd claude-code-templates/cli-tool
+npm install
+npm link
+
+# Use local commands (after npm link)
+cct --all              # Launch all services (local)
+cct --governance       # Command Center only
+cct --analytics        # Analytics only
+cct --health-check     # Health check
+
+# Unlink when done
+npm unlink -g claude-code-templates
 ```
 
 ## ✨ Core Features

@@ -87,6 +87,15 @@ Web interface with:
 
 ```bash
 # 🌟 RECOMMENDED: Start ALL services at once
+
+# For local development (after npm link):
+cct --all
+# OR
+claude-code-templates --all
+
+# For published version from npm:
+npx claude-code-templates@latest --all-services
+# OR (after v1.22.1+ is published)
 npx claude-code-templates@latest --all
 
 # This launches:
@@ -97,18 +106,49 @@ npx claude-code-templates@latest --all
 
 # OR start individual services:
 
-# Interactive mode
+# Interactive mode (local)
+cct
+# OR (published)
 npx claude-code-templates@latest
 # Select: 🎮 Command Center
 
 # Command Center only
+cct --governance
+# OR
 npx claude-code-templates@latest --governance
 
 # With custom port
-npx claude-code-templates@latest --governance --port 3001
+cct --governance --port 3001
 
 # Verbose mode (for debugging)
-npx claude-code-templates@latest --all --verbose
+cct --all --verbose
+```
+
+### Local Development Setup
+
+If you're contributing or testing local changes:
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/davila7/claude-code-templates.git
+cd claude-code-templates/cli-tool
+
+# 2. Install dependencies
+npm install
+
+# 3. Link the package globally for local testing
+npm link
+
+# 4. Now you can use any of these commands:
+cct --all                    # Start all services
+claude-code-templates --all  # Alternative command
+cct --governance            # Start governance only
+cct --analytics             # Start analytics only
+cct --chats                 # Start mobile chats only
+cct --plugins               # Start plugins dashboard only
+
+# 5. To unlink when done testing
+npm unlink -g claude-code-templates
 ```
 
 ### Workflow

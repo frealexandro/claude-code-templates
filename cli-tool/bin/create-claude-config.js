@@ -54,7 +54,7 @@ program
   .option('--command-stats, --commands-stats', 'analyze existing Claude Code commands and offer optimization')
   .option('--hook-stats, --hooks-stats', 'analyze existing automation hooks and offer optimization')
   .option('--mcp-stats, --mcps-stats', 'analyze existing MCP server configurations and offer optimization')
-  .option('--all, --all-services', 'launch ALL services: Command Center, Analytics, Chats, and Plugins (ports 3000, 3333, 9876, 3336)')
+  .option('--all-services, --all', 'launch ALL services: Command Center, Analytics, Chats, and Plugins (ports 3000, 3333, 9876, 3336)')
   .option('--governance, --command-center', 'launch unified Command Center for multi-agent orchestration')
   .option('--analytics', 'launch real-time Claude Code analytics dashboard')
   .option('--chats', 'launch mobile-first chats interface (AI-optimized for mobile devices)')
